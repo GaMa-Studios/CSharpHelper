@@ -21,8 +21,9 @@ jobs:
       - name: Restore NuGet packages (через MSBuild)
         run: msbuild CSharpHelper.csproj /t:Restore
 
-      - name: Build VSIX
-        run: msbuild CSharpHelper.csproj /t:Rebuild /p:Configuration=Release /p:DeployExtension=false /p:CreateVsixContainer=true
+      - name: Build and Package VSIX
+        # Вызываем таргет CreateVsixContainer, который упаковывает VSIX
+        run: msbuild CSharpHelper.csproj /t:CreateVsixContainer /p:Configuration=Release /p:DeployExtension=false
 
       - name: Debug - List all VSIX files
         run: Get-ChildItem -Path . -Filter *.vsix -Recurse | Select-Object FullName
@@ -32,4 +33,4 @@ jobs:
         with:
           name: CSharpHelper-VSIX
           path: '**/*.vsix'
-          if-no-files-found: warn
+          if-no-files-found: error # Теперь если файла нет, шаг упадет с явной ошибкой
