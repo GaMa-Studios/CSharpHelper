@@ -22,9 +22,8 @@ jobs:
         run: msbuild CSharpHelper.csproj /t:Restore
 
       - name: Build VSIX
-        # Rebuild заставляет MSBuild заново собрать все зависимости. 
-        # CreateVsixContainer=True принудительно пакует VSIX.
-        run: msbuild CSharpHelper.csproj /t:Rebuild /p:Configuration=Release /p:DeployExtension=false /p:CreateVsixContainer=True
+        # Добавлен флаг CopyBuildOutputToOutputDirectory=true и CreateVsixContainer=True
+        run: msbuild CSharpHelper.csproj /t:Rebuild /p:Configuration=Release /p:DeployExtension=false /p:CreateVsixContainer=True /p:CopyBuildOutputToOutputDirectory=true
 
       - name: Debug - List all VSIX files
         # Этот шаг покажет в логах, где именно лежит собранный файл
