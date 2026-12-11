@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <CommandTable xmlns="http://schemas.microsoft.com/VisualStudio/2005-10-18/CommandTable" xmlns:xs="http://www.w3.org/2001/XMLSchema">
+  
   <Extern href="vsshlids.h"/>
   
   <Commands package="guidCSharpHelperPackage">
@@ -17,12 +18,13 @@
         </Strings>
       </Button>
     </Buttons>
-
-    <!-- ДОБАВЛЯЕМ ГОРЯЧУЮ КЛАВИШУ -->
-    <KeyBindings>
-      <KeyBinding guid="guidCSharpHelperCmdSet" id="ShowToolWindow" editor="guidVSStd97" key1="H" mod1="Control Alt" />
-    </KeyBindings>
   </Commands>
+
+  <!-- ВОТ ЗДЕСЬ ДОЛЖНЫ БЫТЬ ГОРЯЧИЕ КЛАВИШИ -->
+  <KeyBindings>
+    <!-- Ctrl+Alt+H -->
+    <KeyBinding guid="guidCSharpHelperCmdSet" id="ShowToolWindow" editor="guidVSStd97" key1="H" mod1="Control Alt" />
+  </KeyBindings>
   
   <Symbols>
     <GuidSymbol name="guidCSharpHelperPackage" value="{6C6E2F31-0F22-4F8E-8D5A-7B7D52B5A101}" />
@@ -36,7 +38,7 @@
       <IDSymbol name="IDG_VS_TOOLS" value="0x0200" />
     </GuidSymbol>
 
-    <!-- Стандартный GUID редактора VS (нужен для горячих клавиш) -->
+    <!-- Стандартный GUID для горячих клавиш -->
     <GuidSymbol name="guidVSStd97" value="{5EFC7975-14BC-11CF-9B2B-00AA00573819}" />
   </Symbols>
 </CommandTable>
