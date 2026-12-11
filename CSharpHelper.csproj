@@ -16,8 +16,10 @@
   </PropertyGroup>
   
   <ItemGroup>
+    <!-- Оставляем версию SDK 15 для совместимости с VS2017 -->
     <PackageReference Include="Microsoft.VisualStudio.SDK" Version="15.0.26201" ExcludeAssets="runtime" />
-    <PackageReference Include="Microsoft.VSSDK.BuildTools" Version="15.0.26201.0" PrivateAssets="all" />
+    <!-- ОБНОВЛЕНО: Берем версию 17.0, чтобы MSBuild смог собрать VSIX -->
+    <PackageReference Include="Microsoft.VSSDK.BuildTools" Version="17.0.5232" PrivateAssets="all" />
     <PackageReference Include="Newtonsoft.Json" Version="13.0.3" />
     <Reference Include="System.Design" />
   </ItemGroup>
