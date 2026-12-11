@@ -19,8 +19,14 @@ jobs:
       - name: Restore NuGet packages
         run: msbuild CSharpHelper.csproj /t:Restore
 
-      - name: Build VSIX (via MSBuild)
-        run: msbuild CSharpHelper.csproj /p:Configuration=Release /p:DeployExtension=false
+      - name: Build and Package VSIX
+        # ВОТ ГЛАВНЫЙ ФИКС: Мы явно вызываем таргет CreateVsixContainer
+        # Теперь, когда RootOutputDirectory задан в csproj, он не будет ругаться
+        run: msbuild CSharpHelper.csproj /t:Rebuild /t:CreateVsixContainer /p:Configuration=Release /p:DeployExtension=false
+
+      - name: Debug - List bin files
+        # Этот шаг покажет, что вообще лежит в папке bin
+        run: Get-ChildItem -Path .\bin -Recurse
 
       - name: Upload VSIX artifact
         uses: actions/upload-artifact@v4
