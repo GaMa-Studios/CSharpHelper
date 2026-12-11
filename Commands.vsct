@@ -4,7 +4,6 @@
   
   <Commands package="guidCSharpHelperPackage">
     <Groups>
-      <!-- Вешаем в меню "Вид" (View) -->
       <Group guid="guidCSharpHelperCmdSet" id="MyMenuGroup" priority="0x0600">
         <Parent guid="guidSHLMainMenu" id="IDG_VS_VIEW"/>
       </Group>
@@ -26,17 +25,13 @@
   
   <Symbols>
     <GuidSymbol name="guidCSharpHelperPackage" value="{6C6E2F31-0F22-4F8E-8D5A-7B7D52B5A101}" />
-    
     <GuidSymbol name="guidCSharpHelperCmdSet" value="{4A44B4B1-BC52-4B91-8C7A-2E35B0FAD102}">
       <IDSymbol name="MyMenuGroup" value="0x1020" />
       <IDSymbol name="ShowToolWindow" value="0x0100" />
     </GuidSymbol>
-    
     <GuidSymbol name="guidSHLMainMenu" value="{D309F791-903F-11D0-9EFC-00A0C911004F}">
-      <!-- Меняем на IDG_VS_VIEW -->
       <IDSymbol name="IDG_VS_VIEW" value="0x0100" />
     </GuidSymbol>
-
     <GuidSymbol name="guidVSStd97" value="{5EFC7975-14BC-11CF-9B2B-00AA00573819}" />
   </Symbols>
 </CommandTable>
