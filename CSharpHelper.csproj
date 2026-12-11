@@ -1,6 +1,6 @@
 <Project Sdk="Microsoft.NET.Sdk">
   <PropertyGroup>
-    <TargetFramework>net472</TargetFramework> <!-- Рекомендуется для современных VSIX -->
+    <TargetFramework>net472</TargetFramework>
     <RootNamespace>CSharpHelper</RootNamespace>
     <AssemblyName>CSharpHelper</AssemblyName>
     <GenerateAssemblyInfo>false</GenerateAssemblyInfo>
@@ -8,7 +8,6 @@
     <LangVersion>7.3</LangVersion>
     <IsPackable>false</IsPackable>
 
-    <!-- Официальные настройки SDK-style VSIX -->
     <VSSDKBuildToolsAutoSetup>true</VSSDKBuildToolsAutoSetup>
     <VsixDeployOnDebug>true</VsixDeployOnDebug>
     <GeneratePkgDefFile>true</GeneratePkgDefFile>
@@ -19,12 +18,10 @@
   </PropertyGroup>
   
   <ItemGroup>
-    <!-- ProjectCapability - ключевой элемент для сборки VSIX -->
     <ProjectCapability Include="CreateVsixContainer" />
   </ItemGroup>
 
   <ItemGroup>
-    <!-- Обновленные пакеты -->
     <PackageReference Include="Microsoft.VisualStudio.SDK" Version="17.14.40265" ExcludeAssets="runtime" />
     <PackageReference Include="Microsoft.VSSDK.BuildTools" Version="18.5.40034" PrivateAssets="all" />
     <PackageReference Include="Newtonsoft.Json" Version="13.0.3" />
@@ -32,7 +29,10 @@
   </ItemGroup>
   
   <ItemGroup>
-    <VSCTCompile Include="Commands.vsct" />
+    <!-- ВОТ ОНО: Жестко задаем имя ресурса -->
+    <VSCTCompile Include="Commands.vsct">
+      <ResourceName>Menus.ctmenu</ResourceName>
+    </VSCTCompile>
     <Content Include="source.extension.vsixmanifest">
       <IncludeInVSIX>true</IncludeInVSIX>
     </Content>
