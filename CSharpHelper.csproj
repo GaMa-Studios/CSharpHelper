@@ -8,7 +8,11 @@
     <LangVersion>7.3</LangVersion>
     
     <IsPackable>false</IsPackable>
-    <GeneratePackageOnBuild>true</GeneratePackageOnBuild>
+    
+    <!-- ГЛАВНЫЙ ФИКС: Убираем папку net461 из пути -->
+    <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
+    
+    <!-- Настройки сборки VSIX -->
     <VSSDKInstall>true</VSSDKInstall>
     <GeneratePkgDefFile>true</GeneratePkgDefFile>
     <IncludeAssemblyInVSIXContainer>true</IncludeAssemblyInVSIXContainer>
