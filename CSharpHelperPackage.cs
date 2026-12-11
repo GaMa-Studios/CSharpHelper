@@ -2,6 +2,7 @@ using System;
 using System.Runtime.InteropServices;
 using System.Threading;
 using Microsoft.VisualStudio.Shell;
+using Microsoft.VisualStudio.Shell.Interop;
 using Task = System.Threading.Tasks.Task;
 
 namespace CSharpHelper
@@ -10,8 +11,9 @@ namespace CSharpHelper
     [InstalledProductRegistration("C# Developer Helper", "Справка по билетам C#", "1.0")]
     [ProvideMenuResource("Menus.ctmenu", 1)]
     [ProvideToolWindow(typeof(StudyToolWindow))]
+    // ВОТ ОНА: Принудительная загрузка
+    [ProvideAutoLoad(UIContextGuids80.NoSolution, PackageAutoLoadFlags.BackgroundLoad)]
     [Guid("6C6E2F31-0F22-4F8E-8D5A-7B7D52B5A101")]
-    [ProvideAutoLoad(Microsoft.VisualStudio.Shell.Interop.UIContextGuids80.SolutionExists, PackageAutoLoadFlags.BackgroundLoad)]
     public sealed class CSharpHelperPackage : AsyncPackage
     {
         protected override async Task InitializeAsync(CancellationToken token, IProgress<ServiceProgressData> progress)
@@ -21,4 +23,4 @@ namespace CSharpHelper
             await ShowWindowCommand.InitializeAsync(this);
         }
     }
-}
+}ы
