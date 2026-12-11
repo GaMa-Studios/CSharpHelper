@@ -1,18 +1,12 @@
 <?xml version="1.0" encoding="utf-8"?>
 <CommandTable xmlns="http://schemas.microsoft.com/VisualStudio/2005-10-18/CommandTable" xmlns:xs="http://www.w3.org/2001/XMLSchema">
-  
-  <!-- Подключаем стандартные константы -->
-  <Extern href="stdidcmd.h"/>
   <Extern href="vsshlids.h"/>
-
   <Commands package="guidCSharpHelperPackage">
-    
     <Groups>
       <Group guid="guidCSharpHelperCmdSet" id="MyMenuGroup" priority="0x0600">
         <Parent guid="guidSHLMainMenu" id="IDG_VS_TOOLS_EXTENSIONS"/>
       </Group>
     </Groups>
-
     <Buttons>
       <Button guid="guidCSharpHelperCmdSet" id="ShowToolWindow" priority="0x0100" type="Button">
         <Parent guid="guidCSharpHelperCmdSet" id="MyMenuGroup" />
@@ -21,23 +15,15 @@
         </Strings>
       </Button>
     </Buttons>
-    
   </Commands>
-
   <Symbols>
-    <!-- GUID нашего пакета -->
     <GuidSymbol name="guidCSharpHelperPackage" value="{6C6E2F31-0F22-4F8E-8D5A-7B7D52B5A101}" />
-    
-    <!-- GUID наших команд -->
     <GuidSymbol name="guidCSharpHelperCmdSet" value="{4A44B4B1-BC52-4B91-8C7A-2E35B0FAD102}">
       <IDSymbol name="MyMenuGroup" value="0x1020" />
       <IDSymbol name="ShowToolWindow" value="0x0100" />
     </GuidSymbol>
-
-    <!-- ЖЕСТКО ЗАДАЕМ СТАНДАРТНОЕ МЕНЮ VISUAL STUDIO, ЧТОБЫ КОМПИЛЯТОР НЕ РУГАЛСЯ -->
     <GuidSymbol name="guidSHLMainMenu" value="{D309F791-903F-11D0-9EFC-00A0C911004F}">
       <IDSymbol name="IDG_VS_TOOLS_EXTENSIONS" value="0x0400" />
     </GuidSymbol>
   </Symbols>
-  
 </CommandTable>
