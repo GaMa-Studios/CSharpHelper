@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<CommandTable xmlns="http://schemas.microsoft.com/VisualStudio/2005-10-18/CommandTable">
+<Extern href="stdidcmd.h"/><Extern href="vsshlids.h"/>
+<Commands package="{6C6E2F31-0F22-4F8E-8D5A-7B7D52B5A101}"><Groups><Group guid="{4A44B4B1-BC52-4B91-8C7A-2E35B0FAD102}" id="MyMenuGroup" priority="0x0600"><Parent guid="guidSHLMainMenu" id="IDG_VS_TOOLS_EXTENSIONS"/></Group></Groups>
+<Buttons><Button guid="{4A44B4B1-BC52-4B91-8C7A-2E35B0FAD102}" id="ShowToolWindow" priority="0x0100" type="Button"><Parent guid="{4A44B4B1-BC52-4B91-8C7A-2E35B0FAD102}" id="MyMenuGroup"/><Strings><ButtonText>C# Developer Helper</ButtonText></Strings></Button></Buttons></Commands>
+<Symbols><GuidSymbol name="guidCSharpHelperPkg" value="{6C6E2F31-0F22-4F8E-8D5A-7B7D52B5A101}"/><GuidSymbol name="guidCSharpHelperCmdSet" value="{4A44B4B1-BC52-4B91-8C7A-2E35B0FAD102}"><IDSymbol name="MyMenuGroup" value="0x1020"/><IDSymbol name="ShowToolWindow" value="0x0100"/></GuidSymbol></Symbols></CommandTable>
