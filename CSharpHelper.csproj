@@ -1,17 +1,15 @@
 <Project Sdk="Microsoft.NET.Sdk">
   <PropertyGroup>
-    <TargetFramework>net472</TargetFramework>
+    <!-- МЕНЯЕМ НА .NET 8 -->
+    <TargetFramework>net8.0-windows</TargetFramework>
     <RootNamespace>CSharpHelper</RootNamespace>
     <AssemblyName>CSharpHelper</AssemblyName>
     <GenerateAssemblyInfo>false</GenerateAssemblyInfo>
     <UseWPF>true</UseWPF>
-    <LangVersion>7.3</LangVersion>
+    <LangVersion>latest</LangVersion>
     <IsPackable>false</IsPackable>
 
     <VSSDKBuildToolsAutoSetup>true</VSSDKBuildToolsAutoSetup>
-    <VsixDeployOnDebug>true</VsixDeployOnDebug>
-    
-    <!-- ГЛАВНОЕ: Принудительная генерация pkgdef -->
     <GeneratePkgDefFile>true</GeneratePkgDefFile>
     <CreateVsixContainer>true</CreateVsixContainer>
     
