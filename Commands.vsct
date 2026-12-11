@@ -1,12 +1,12 @@
 <?xml version="1.0" encoding="utf-8"?>
 <CommandTable xmlns="http://schemas.microsoft.com/VisualStudio/2005-10-18/CommandTable" xmlns:xs="http://www.w3.org/2001/XMLSchema">
-  
   <Extern href="vsshlids.h"/>
   
   <Commands package="guidCSharpHelperPackage">
     <Groups>
+      <!-- Вешаем в меню "Вид" (View) -->
       <Group guid="guidCSharpHelperCmdSet" id="MyMenuGroup" priority="0x0600">
-        <Parent guid="guidSHLMainMenu" id="IDG_VS_TOOLS"/>
+        <Parent guid="guidSHLMainMenu" id="IDG_VS_VIEW"/>
       </Group>
     </Groups>
     
@@ -20,9 +20,7 @@
     </Buttons>
   </Commands>
 
-  <!-- ВОТ ЗДЕСЬ ДОЛЖНЫ БЫТЬ ГОРЯЧИЕ КЛАВИШИ -->
   <KeyBindings>
-    <!-- Ctrl+Alt+H -->
     <KeyBinding guid="guidCSharpHelperCmdSet" id="ShowToolWindow" editor="guidVSStd97" key1="H" mod1="Control Alt" />
   </KeyBindings>
   
@@ -35,10 +33,10 @@
     </GuidSymbol>
     
     <GuidSymbol name="guidSHLMainMenu" value="{D309F791-903F-11D0-9EFC-00A0C911004F}">
-      <IDSymbol name="IDG_VS_TOOLS" value="0x0200" />
+      <!-- Меняем на IDG_VS_VIEW -->
+      <IDSymbol name="IDG_VS_VIEW" value="0x0100" />
     </GuidSymbol>
 
-    <!-- Стандартный GUID для горячих клавиш -->
     <GuidSymbol name="guidVSStd97" value="{5EFC7975-14BC-11CF-9B2B-00AA00573819}" />
   </Symbols>
 </CommandTable>
