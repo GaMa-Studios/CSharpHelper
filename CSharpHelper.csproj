@@ -7,15 +7,11 @@
     <UseWPF>true</UseWPF>
     <LangVersion>7.3</LangVersion>
     
-    <!-- Запрещаем сборку NuGet-пакета, чтобы не искать .pdb -->
     <IsPackable>false</IsPackable>
-    
-    <!-- Включаем генерацию VSIX контейнера -->
     <GeneratePackageOnBuild>true</GeneratePackageOnBuild>
-    <VSSDKInstall>true</VSSDKInstall>
-    <GeneratePkgDefFile>true</GeneratePkgDefFile>
-    <IncludeAssemblyInVSIXContainer>true</IncludeAssemblyInVSIXContainer>
-    <CopyBuildOutputToOutputDirectory>true</CopyBuildOutputToOutputDirectory>
+    
+    <!-- Указываем путь к инструментам Visual Studio на сервере -->
+    <VSToolsPath Condition="'$(VSToolsPath)' == ''">$(MSBuildExtensionsPath32)\Microsoft\VisualStudio\v$(VisualStudioVersion)</VSToolsPath>
   </PropertyGroup>
   
   <ItemGroup>
@@ -32,4 +28,7 @@
     </Content>
     <EmbeddedResource Include="questions.json" />
   </ItemGroup>
+
+  <!-- ЭТА СТРОКА ЗАСТАВЛЯЕТ MSBUILD СОБИРАТЬ VSIX -->
+  <Import Project="$(VSToolsPath)\VSSDK\Microsoft.VsSDK.targets" Condition="'$(VSToolsPath)' != '' and Exists('$(VSToolsPath)\VSSDK\Microsoft.VsSDK.targets')" />
 </Project>
