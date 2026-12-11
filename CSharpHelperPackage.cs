@@ -11,6 +11,8 @@ namespace CSharpHelper
     [ProvideMenuResource("Menus.ctmenu", 1)]
     [ProvideToolWindow(typeof(StudyToolWindow))]
     [Guid("6C6E2F31-0F22-4F8E-8D5A-7B7D52B5A101")]
+    // ВОТ ОНА, МАГИЯ: Загружаем пакет при старте VS (даже без открытого решения)
+    [ProvideAutoLoad(Microsoft.VisualStudio.Shell.Interop.UIContextGuids80.NoSolution, PackageAutoLoadFlags.BackgroundLoad)]
     public sealed class CSharpHelperPackage : AsyncPackage
     {
         protected override async Task InitializeAsync(CancellationToken token, IProgress<ServiceProgressData> progress)
