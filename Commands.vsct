@@ -1,6 +1,42 @@
 <?xml version="1.0" encoding="utf-8"?>
-<CommandTable xmlns="http://schemas.microsoft.com/VisualStudio/2005-10-18/CommandTable">
-<Extern href="stdidcmd.h"/><Extern href="vsshlids.h"/>
-<Commands package="{6C6E2F31-0F22-4F8E-8D5A-7B7D52B5A101}"><Groups><Group guid="{4A44B4B1-BC52-4B91-8C7A-2E35B0FAD102}" id="MyMenuGroup" priority="0x0600"><Parent guid="guidSHLMainMenu" id="IDG_VS_TOOLS_EXTENSIONS"/></Group></Groups>
-<Buttons><Button guid="{4A44B4B1-BC52-4B91-8C7A-2E35B0FAD102}" id="ShowToolWindow" priority="0x0100" type="Button"><Parent guid="{4A44B4B1-BC52-4B91-8C7A-2E35B0FAD102}" id="MyMenuGroup"/><Strings><ButtonText>C# Developer Helper</ButtonText></Strings></Button></Buttons></Commands>
-<Symbols><GuidSymbol name="guidCSharpHelperPkg" value="{6C6E2F31-0F22-4F8E-8D5A-7B7D52B5A101}"/><GuidSymbol name="guidCSharpHelperCmdSet" value="{4A44B4B1-BC52-4B91-8C7A-2E35B0FAD102}"><IDSymbol name="MyMenuGroup" value="0x1020"/><IDSymbol name="ShowToolWindow" value="0x0100"/></GuidSymbol></Symbols></CommandTable>
+<CommandTable xmlns="http://schemas.microsoft.com/VisualStudio/2005-10-18/CommandTable" xmlns:xs="http://www.w3.org/2001/XMLSchema">
+  
+  <!-- Подключаем стандартные константы Visual Studio (для IDG_VS_TOOLS_EXTENSIONS) -->
+  <Extern href="stdidcmd.h"/>
+  <Extern href="vsshlids.h"/>
+
+  <!-- Используем имя переменной вместо сырого GUID -->
+  <Commands package="guidCSharpHelperPackage">
+    
+    <Groups>
+      <!-- Группа, в которой будет лежать наша кнопка -->
+      <Group guid="guidCSharpHelperCmdSet" id="MyMenuGroup" priority="0x0600">
+        <Parent guid="guidSHLMainMenu" id="IDG_VS_TOOLS_EXTENSIONS"/>
+      </Group>
+    </Groups>
+
+    <Buttons>
+      <!-- Наша кнопка -->
+      <Button guid="guidCSharpHelperCmdSet" id="ShowToolWindow" priority="0x0100" type="Button">
+        <Parent guid="guidCSharpHelperCmdSet" id="MyMenuGroup" />
+        <Strings>
+          <ButtonText>C# Developer Helper</ButtonText>
+        </Strings>
+      </Button>
+    </Buttons>
+    
+  </Commands>
+
+  <!-- Здесь мы объявляем все переменные, которые используем выше -->
+  <Symbols>
+    <!-- GUID пакета (из CSharpHelperPackage.cs) -->
+    <GuidSymbol name="guidCSharpHelperPackage" value="{6C6E2F31-0F22-4F8E-8D5A-7B7D52B5A101}" />
+    
+    <!-- GUID команд и их ID -->
+    <GuidSymbol name="guidCSharpHelperCmdSet" value="{4A44B4B1-BC52-4B91-8C7A-2E35B0FAD102}">
+      <IDSymbol name="MyMenuGroup" value="0x1020" />
+      <IDSymbol name="ShowToolWindow" value="0x0100" />
+    </GuidSymbol>
+  </Symbols>
+  
+</CommandTable>
