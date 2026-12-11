@@ -22,10 +22,19 @@ jobs:
         run: msbuild CSharpHelper.csproj /t:Restore
 
       - name: Build VSIX
-        run: msbuild CSharpHelper.csproj /p:Configuration=Release /p:DeployExtension=false
+        # Rebuild заставляет MSBuild заново собрать все зависимости. 
+        # CreateVsixContainer=True принудительно пакует VSIX.
+        run: msbuild CSharpHelper.csproj /t:Rebuild /p:Configuration=Release /p:DeployExtension=false /p:CreateVsixContainer=True
+
+      - name: Debug - List all VSIX files
+        # Этот шаг покажет в логах, где именно лежит собранный файл
+        run: Get-ChildItem -Path . -Filter *.vsix -Recurse | Select-Object FullName
 
       - name: Upload VSIX artifact
         uses: actions/upload-artifact@v4
         with:
           name: CSharpHelper-VSIX
-          path: '**/*.vsix'
+          # Указываем точный путь к папке bin, где создается VSIX
+          path: 'bin/Release/*.vsix'
+          # Если файл все равно не найдется, этот параметр не даст шагу упасть
+          if-no-files-found: warn
