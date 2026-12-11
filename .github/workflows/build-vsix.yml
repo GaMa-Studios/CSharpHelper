@@ -5,7 +5,7 @@ on:
     branches: [ main, master ]
   pull_request:
     branches: [ main, master ]
-  workflow_dispatch: # Позволяет запускать сборку вручную
+  workflow_dispatch:
 
 jobs:
   build:
@@ -22,18 +22,16 @@ jobs:
         run: msbuild CSharpHelper.csproj /t:Restore
 
       - name: Build VSIX
-        # Добавлен флаг CopyBuildOutputToOutputDirectory=true и CreateVsixContainer=True
-        run: msbuild CSharpHelper.csproj /t:Rebuild /p:Configuration=Release /p:DeployExtension=false /p:CreateVsixContainer=True /p:CopyBuildOutputToOutputDirectory=true
+        # Явно указываем GeneratePkgDefFile и IncludeAssemblyInVSIXContainer
+        run: msbuild CSharpHelper.csproj /t:Rebuild /p:Configuration=Release /p:DeployExtension=false /p:CreateVsixContainer=true /p:GeneratePkgDefFile=true /p:IncludeAssemblyInVSIXContainer=true
 
       - name: Debug - List all VSIX files
-        # Этот шаг покажет в логах, где именно лежит собранный файл
         run: Get-ChildItem -Path . -Filter *.vsix -Recurse | Select-Object FullName
 
       - name: Upload VSIX artifact
         uses: actions/upload-artifact@v4
         with:
           name: CSharpHelper-VSIX
-          # Указываем точный путь к папке bin, где создается VSIX
-          path: 'bin/Release/*.vsix'
-          # Если файл все равно не найдется, этот параметр не даст шагу упасть
+          # Ищем файл во всех папках на всякий случай
+          path: '**/*.vsix'
           if-no-files-found: warn
