@@ -22,8 +22,7 @@ jobs:
         run: msbuild CSharpHelper.csproj /t:Restore
 
       - name: Build VSIX
-        # Возвращаем обычную команду сборки. Теперь она должна собрать VSIX.
-        run: msbuild CSharpHelper.csproj /t:Rebuild /p:Configuration=Release /p:DeployExtension=false
+        run: msbuild CSharpHelper.csproj /p:Configuration=Release /p:DeployExtension=false
 
       - name: Debug - List all VSIX files
         run: Get-ChildItem -Path . -Filter *.vsix -Recurse | Select-Object FullName
