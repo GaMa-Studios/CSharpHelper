@@ -7,22 +7,19 @@
     <UseWPF>true</UseWPF>
     <LangVersion>7.3</LangVersion>
     
-    <!-- Отключаем стандартный NuGet -->
     <IsPackable>false</IsPackable>
-    
-    <!-- Настройки для генерации VSIX -->
+    <GeneratePackageOnBuild>true</GeneratePackageOnBuild>
     <VSSDKInstall>true</VSSDKInstall>
     <GeneratePkgDefFile>true</GeneratePkgDefFile>
     <IncludeAssemblyInVSIXContainer>true</IncludeAssemblyInVSIXContainer>
     <CopyBuildOutputToOutputDirectory>true</CopyBuildOutputToOutputDirectory>
-    
-    <!-- ВОТ ОНА, КОМАНДА, КОТОРАЯ СОЗДАЕТ VSIX -->
     <CreateVsixContainer>true</CreateVsixContainer>
+    
+    <VSToolsPath Condition="'$(VSToolsPath)' == ''">$(MSBuildExtensionsPath32)\Microsoft\VisualStudio\v$(VisualStudioVersion)</VSToolsPath>
   </PropertyGroup>
   
   <ItemGroup>
     <PackageReference Include="Microsoft.VisualStudio.SDK" Version="15.0.26201" ExcludeAssets="runtime" />
-    <!-- Оставляем версию 17, она знает, как собрать VSIX на сервере -->
     <PackageReference Include="Microsoft.VSSDK.BuildTools" Version="17.0.5232" PrivateAssets="all" />
     <PackageReference Include="Newtonsoft.Json" Version="13.0.3" />
     <Reference Include="System.Design" />
@@ -35,4 +32,6 @@
     </Content>
     <EmbeddedResource Include="questions.json" />
   </ItemGroup>
+
+  <Import Project="$(VSToolsPath)\VSSDK\Microsoft.VsSDK.targets" Condition="'$(VSToolsPath)' != '' and Exists('$(VSToolsPath)\VSSDK\Microsoft.VsSDK.targets')" />
 </Project>
