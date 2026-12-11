@@ -3,7 +3,6 @@ using System.ComponentModel.Design;
 using System.Threading.Tasks;
 using Microsoft.VisualStudio.Shell;
 using Microsoft.VisualStudio.Shell.Interop;
-using Task = System.Threading.Tasks.Task;
 
 namespace CSharpHelper
 {
@@ -13,33 +12,36 @@ namespace CSharpHelper
         public static readonly Guid CommandSet = new Guid("4A44B4B1-BC52-4B91-8C7A-2E35B0FAD102");
         private readonly AsyncPackage package;
 
-        private ShowWindowCommand(AsyncPackage p, OleMenuCommandService s)
+        private ShowWindowCommand(AsyncPackage package, OleMenuCommandService commandService)
         {
-            package = p;
-            var commandID = new CommandID(CommandSet, CommandId);
-            var menuItem = new MenuCommand(this.Execute, commandID);
-            s.AddCommand(menuItem);
+            this.package = package ?? throw new ArgumentNullException(nameof(package));
+            commandService = commandService ?? throw new ArgumentNullException(nameof(commandService));
+
+            var menuCommandID = new CommandID(CommandSet, CommandId);
+            var menuItem = new MenuCommand(this.Execute, menuCommandID);
+            commandService.AddCommand(menuItem);
         }
 
-        public static async Task InitializeAsync(AsyncPackage p)
+        public static async Task InitializeAsync(AsyncPackage package)
         {
-            await ThreadHelper.JoinableTaskFactory.SwitchToMainThreadAsync();
-            var s = await p.GetServiceAsync(typeof(IMenuCommandService)) as OleMenuCommandService;
-            if (s != null)
+            await ThreadHelper.JoinableTaskFactory.SwitchToMainThreadAsync(package.DisposalToken);
+
+            OleMenuCommandService commandService = await package.GetServiceAsync(typeof(IMenuCommandService)) as OleMenuCommandService;
+            if (commandService != null)
             {
-                new ShowWindowCommand(p, s);
+                new ShowWindowCommand(package, commandService);
             }
         }
 
         private void Execute(object sender, EventArgs e)
         {
             ThreadHelper.ThrowIfNotOnUIThread();
-            package.JoinableTaskFactory.RunAsync(async () =>
+            this.package.JoinableTaskFactory.RunAsync(async delegate
             {
-                var w = await package.ShowToolWindowAsync(typeof(StudyToolWindow), 0, true, package.DisposalToken);
-                if (w == null || w.Frame == null)
+                ToolWindowPane window = await this.package.ShowToolWindowAsync(typeof(StudyToolWindow), 0, true, this.package.DisposalToken);
+                if ((null == window) || (null == window.Frame))
                 {
-                    throw new InvalidOperationException("Не удалось открыть окно справки.");
+                    throw new NotSupportedException("Cannot create tool window");
                 }
             });
         }
