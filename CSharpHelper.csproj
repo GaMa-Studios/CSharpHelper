@@ -7,18 +7,19 @@
     <UseWPF>true</UseWPF>
     <LangVersion>7.3</LangVersion>
     
-    <!-- Настройки VSIX -->
+    <!-- Запрещаем сборку NuGet-пакета, чтобы не искать .pdb -->
+    <IsPackable>false</IsPackable>
+    
+    <!-- Включаем генерацию VSIX контейнера -->
+    <GeneratePackageOnBuild>true</GeneratePackageOnBuild>
     <VSSDKInstall>true</VSSDKInstall>
     <GeneratePkgDefFile>true</GeneratePkgDefFile>
     <IncludeAssemblyInVSIXContainer>true</IncludeAssemblyInVSIXContainer>
     <CopyBuildOutputToOutputDirectory>true</CopyBuildOutputToOutputDirectory>
-    <GeneratePackageOnBuild>false</GeneratePackageOnBuild>
   </PropertyGroup>
   
   <ItemGroup>
-    <!-- Оставляем версию SDK 15 для совместимости с VS2017 -->
     <PackageReference Include="Microsoft.VisualStudio.SDK" Version="15.0.26201" ExcludeAssets="runtime" />
-    <!-- ОБНОВЛЕНО: Берем версию 17.0, чтобы MSBuild смог собрать VSIX -->
     <PackageReference Include="Microsoft.VSSDK.BuildTools" Version="17.0.5232" PrivateAssets="all" />
     <PackageReference Include="Newtonsoft.Json" Version="13.0.3" />
     <Reference Include="System.Design" />
