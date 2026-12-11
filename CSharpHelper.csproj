@@ -6,13 +6,15 @@
     <GenerateAssemblyInfo>false</GenerateAssemblyInfo>
     <UseWPF>true</UseWPF>
     <LangVersion>7.3</LangVersion>
-    
     <IsPackable>false</IsPackable>
     
-    <!-- ГЛАВНЫЙ ФИКС: Убираем папку net461 из пути -->
+    <!-- ЖЕСТКО ФИКСИРУЕМ ПУТИ, ЧТОБЫ УПАКОВЩИК НЕ ПАДАЛ -->
     <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
-    
-    <!-- Настройки сборки VSIX -->
+    <OutputPath>bin\$(Configuration)\</OutputPath>
+    <OutDir>$(OutputPath)</OutDir>
+    <RootOutputDirectory>$(MSBuildProjectDirectory)\$(OutputPath)</RootOutputDirectory>
+
+    <!-- Настройки VSIX -->
     <VSSDKInstall>true</VSSDKInstall>
     <GeneratePkgDefFile>true</GeneratePkgDefFile>
     <IncludeAssemblyInVSIXContainer>true</IncludeAssemblyInVSIXContainer>
