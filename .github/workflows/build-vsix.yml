@@ -20,8 +20,8 @@ jobs:
         run: msbuild CSharpHelper.csproj /t:Restore
 
       - name: Build and Package VSIX
-        # ПРИНУДИТЕЛЬНО передаем RootOutputDirectory и OutDir
-        run: msbuild CSharpHelper.csproj /t:Rebuild /t:CreateVsixContainer /p:Configuration=Release /p:DeployExtension=false /p:CreateVsixContainer=true /p:RootOutputDirectory="${{ github.workspace }}\bin\Release" /p:OutDir="${{ github.workspace }}\bin\Release\"
+        # Теперь RootOutputDirectory жестко задан в csproj, эта команда должна сработать
+        run: msbuild CSharpHelper.csproj /t:Rebuild /t:CreateVsixContainer /p:Configuration=Release /p:DeployExtension=false
 
       - name: Debug - List all VSIX files
         run: Get-ChildItem -Path . -Filter *.vsix -Recurse | Select-Object FullName
