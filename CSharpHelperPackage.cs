@@ -11,7 +11,6 @@ namespace CSharpHelper
     [ProvideMenuResource("Menus.ctmenu", 1)]
     [ProvideToolWindow(typeof(StudyToolWindow))]
     [Guid("6C6E2F31-0F22-4F8E-8D5A-7B7D52B5A101")]
-    // Загружаем пакет как только открывается любое решение
     [ProvideAutoLoad(Microsoft.VisualStudio.Shell.Interop.UIContextGuids80.SolutionExists, PackageAutoLoadFlags.BackgroundLoad)]
     public sealed class CSharpHelperPackage : AsyncPackage
     {
