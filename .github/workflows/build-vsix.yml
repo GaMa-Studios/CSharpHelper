@@ -22,8 +22,7 @@ jobs:
         run: msbuild CSharpHelper.csproj /t:Restore
 
       - name: Build VSIX
-        # Явно указываем GeneratePkgDefFile и IncludeAssemblyInVSIXContainer
-        run: msbuild CSharpHelper.csproj /t:Rebuild /p:Configuration=Release /p:DeployExtension=false /p:CreateVsixContainer=true /p:GeneratePkgDefFile=true /p:IncludeAssemblyInVSIXContainer=true
+        run: msbuild CSharpHelper.csproj /t:Rebuild /p:Configuration=Release /p:DeployExtension=false /p:CreateVsixContainer=true
 
       - name: Debug - List all VSIX files
         run: Get-ChildItem -Path . -Filter *.vsix -Recurse | Select-Object FullName
@@ -32,6 +31,5 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: CSharpHelper-VSIX
-          # Ищем файл во всех папках на всякий случай
           path: '**/*.vsix'
           if-no-files-found: warn
