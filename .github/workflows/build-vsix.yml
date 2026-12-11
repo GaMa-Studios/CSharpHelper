@@ -19,9 +19,9 @@ jobs:
       - name: Restore NuGet packages
         run: msbuild CSharpHelper.csproj /t:Restore
 
-      - name: Build VSIX
-        # Просто Build. Он сам вызовет упаковщик.
-        run: msbuild CSharpHelper.csproj /p:Configuration=Release /p:DeployExtension=false
+      - name: Build and Package VSIX
+        # ПРИНУДИТЕЛЬНО передаем RootOutputDirectory и OutDir
+        run: msbuild CSharpHelper.csproj /t:Rebuild /t:CreateVsixContainer /p:Configuration=Release /p:DeployExtension=false /p:CreateVsixContainer=true /p:RootOutputDirectory="${{ github.workspace }}\bin\Release" /p:OutDir="${{ github.workspace }}\bin\Release\"
 
       - name: Debug - List all VSIX files
         run: Get-ChildItem -Path . -Filter *.vsix -Recurse | Select-Object FullName
