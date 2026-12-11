@@ -10,10 +10,13 @@
 
     <VSSDKBuildToolsAutoSetup>true</VSSDKBuildToolsAutoSetup>
     <VsixDeployOnDebug>true</VsixDeployOnDebug>
+    
+    <!-- ГЛАВНОЕ: Принудительная генерация pkgdef -->
     <GeneratePkgDefFile>true</GeneratePkgDefFile>
     <CreateVsixContainer>true</CreateVsixContainer>
     
     <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
+    <OutputPath>bin\$(Configuration)\</OutputPath>
     <CopyBuildOutputToOutputDirectory>true</CopyBuildOutputToOutputDirectory>
   </PropertyGroup>
   
@@ -29,7 +32,6 @@
   </ItemGroup>
   
   <ItemGroup>
-    <!-- ВОТ ОНО: Жестко задаем имя ресурса -->
     <VSCTCompile Include="Commands.vsct">
       <ResourceName>Menus.ctmenu</ResourceName>
     </VSCTCompile>
