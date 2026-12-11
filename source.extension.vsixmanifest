@@ -7,10 +7,17 @@
     <Description xml:space="preserve">Справка по билетам C# и шаблоны кода.</Description>
   </Metadata>
   
-  <Installation>
-    <InstallationTarget Id="Microsoft.VisualStudio.Community" Version="[15.0,)" />
-    <InstallationTarget Id="Microsoft.VisualStudio.Pro" Version="[15.0,)" />
-    <InstallationTarget Id="Microsoft.VisualStudio.Enterprise" Version="[15.0,)" />
+    <Installation>
+    <!-- Цель для Visual Studio 2026 (и совместимость с VS 2022) -->
+    <InstallationTarget Id="Microsoft.VisualStudio.Community" Version="[17.0,18.0)">
+      <ProductArchitecture>amd64</ProductArchitecture>
+    </InstallationTarget>
+    <InstallationTarget Id="Microsoft.VisualStudio.Pro" Version="[17.0,18.0)">
+      <ProductArchitecture>amd64</ProductArchitecture>
+    </InstallationTarget>
+    <InstallationTarget Id="Microsoft.VisualStudio.Enterprise" Version="[17.0,18.0)">
+      <ProductArchitecture>amd64</ProductArchitecture>
+    </InstallationTarget>
   </Installation>
   
   <Dependencies>
