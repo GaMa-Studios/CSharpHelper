@@ -1,0 +1,31 @@
+name: Build VSIX
+
+on:
+  push:
+    branches: [ main, master ]
+  pull_request:
+    branches: [ main, master ]
+  workflow_dispatch: # Позволяет запускать сборку вручную
+
+jobs:
+  build:
+    runs-on: windows-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup MSBuild
+        uses: microsoft/setup-msbuild@v2
+
+      - name: Restore NuGet packages (через MSBuild)
+        run: msbuild CSharpHelper.csproj /t:Restore
+
+      - name: Build VSIX
+        run: msbuild CSharpHelper.csproj /p:Configuration=Release /p:DeployExtension=false
+
+      - name: Upload VSIX artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: CSharpHelper-VSIX
+          path: '**/*.vsix'
