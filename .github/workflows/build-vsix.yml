@@ -13,20 +13,14 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
 
-      - name: Setup .NET
-        uses: actions/setup-dotnet@v4
-        with:
-          dotnet-version: '8.0.x' # Или более новая
+      - name: Setup MSBuild
+        uses: microsoft/setup-msbuild@v2
 
-      - name: Restore dependencies
-        run: dotnet restore CSharpHelper.csproj
+      - name: Restore NuGet packages
+        run: msbuild CSharpHelper.csproj /t:Restore
 
-      - name: Build VSIX
-        # Просто build. Автонастройка сделает всё сама.
-        run: dotnet build CSharpHelper.csproj -c Release --no-restore
-
-      - name: Debug - List all VSIX files
-        run: Get-ChildItem -Path . -Filter *.vsix -Recurse | Select-Object FullName
+      - name: Build VSIX (via MSBuild)
+        run: msbuild CSharpHelper.csproj /p:Configuration=Release /p:DeployExtension=false
 
       - name: Upload VSIX artifact
         uses: actions/upload-artifact@v4
