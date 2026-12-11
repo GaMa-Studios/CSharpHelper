@@ -18,9 +18,9 @@
     </InstallationTarget>
   </Installation>
   
-  <Dependencies>
-    <!-- МЕНЯЕМ ЗАВИСИМОСТЬ НА .NET 8 -->
-    <Dependency Id="Microsoft.NetCore.App" DisplayName="Microsoft .NET 8.0" d:Source="Manual" Version="[8.0.0,)" />
+    <Dependencies>
+    <!-- Оставляем только .NET Framework, убираем зависимость от .NET 8.0 -->
+    <Dependency Id="Microsoft.Framework.NDP" DisplayName="Microsoft .NET Framework" d:Source="Manual" Version="[4.6.1,)" />
   </Dependencies>
   
   <Prerequisites>
