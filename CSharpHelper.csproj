@@ -1,15 +1,12 @@
 <Project Sdk="Microsoft.NET.Sdk">
   <PropertyGroup>
-    <TargetFramework>net8.0-windows</TargetFramework>
+    <TargetFramework>net472</TargetFramework>
     <RootNamespace>CSharpHelper</RootNamespace>
     <AssemblyName>CSharpHelper</AssemblyName>
     <GenerateAssemblyInfo>false</GenerateAssemblyInfo>
     <UseWPF>true</UseWPF>
-    <LangVersion>latest</LangVersion>
+    <LangVersion>7.3</LangVersion>
     <IsPackable>false</IsPackable>
-    
-    <!-- Убирает предупреждения CA1416 про Windows -->
-    <SupportedOSPlatform>windows</SupportedOSPlatform>
 
     <VSSDKBuildToolsAutoSetup>true</VSSDKBuildToolsAutoSetup>
     <GeneratePkgDefFile>true</GeneratePkgDefFile>
@@ -28,7 +25,7 @@
     <PackageReference Include="Microsoft.VisualStudio.SDK" Version="17.14.40265" ExcludeAssets="runtime" />
     <PackageReference Include="Microsoft.VSSDK.BuildTools" Version="18.5.40034" PrivateAssets="all" />
     <PackageReference Include="Newtonsoft.Json" Version="13.0.3" />
-    <!-- Я УДАЛИЛ ОТСЮДА <Reference Include="System.Design" /> -->
+    <Reference Include="System.Design" />
   </ItemGroup>
   
   <ItemGroup>
