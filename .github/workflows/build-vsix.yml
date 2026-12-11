@@ -3,8 +3,6 @@ name: Build VSIX
 on:
   push:
     branches: [ main, master ]
-  pull_request:
-    branches: [ main, master ]
   workflow_dispatch:
 
 jobs:
@@ -21,8 +19,9 @@ jobs:
       - name: Restore NuGet packages
         run: msbuild CSharpHelper.csproj /t:Restore
 
-      - name: Build VSIX
-        run: msbuild CSharpHelper.csproj /p:Configuration=Release /p:DeployExtension=false
+      - name: Build and Package VSIX
+        # ГЛАВНОЕ ИСПРАВЛЕНИЕ: Явно вызываем таргет CreateVsixContainer
+        run: msbuild CSharpHelper.csproj /t:Rebuild /t:CreateVsixContainer /p:Configuration=Release /p:DeployExtension=false
 
       - name: Debug - List all VSIX files
         run: Get-ChildItem -Path . -Filter *.vsix -Recurse | Select-Object FullName
